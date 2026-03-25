@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Mau | Creative Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --accent-color: #555;
+            --spacing: 40px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10%;
+        }
+
+        nav {
+            position: fixed;
+            top: 20px;
+            right: 40px;
+            z-index: 100;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 20px;
+            font-weight: 400;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            max-width: 600px;
+        }
+
+        section {
+            padding: 100px 10%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: #f4f4f4;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: scale(0.98);
+        }
+
+        footer {
+            padding: 50px 10%;
+            border-top: 1px solid #eee;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            nav { position: relative; right: auto; padding: 20px 10%; }
+            header { height: auto; padding-top: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#work">Work</a>
+        <a href="#about">Studio</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>STUDIO MAU</h1>
+        <p class="subtitle">Wir gestalten digitale Erlebnisse und visuelle Identitäten. Puristisch, funktional und ästhetisch.</p>
+    </header>
+
+    <section id="work">
+        <h2>Selected Work</h2>
+        <div class="grid">
+            <div class="project-card">Projekt 01</div>
+            <div class="project-card">Projekt 02</div>
+            <div class="project-card">Projekt 03</div>
+            <div class="project-card">Projekt 04</div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>Über Uns</h2>
+        <p style="max-width: 800px; font-size: 1.5rem; margin-top: 30px;">
+            Studio Mau ist ein interdisziplinäres Designstudio. Wir glauben an die Kraft der Einfachheit.
+        </p>
+    </section>
+
+    <section id="contact">
+        <h2>Kontakt</h2>
+        <p>Projektanfragen an:</p>
+        <a href="mailto:hallo@studiomau.at" style="font-size: 2rem; color: black; text-decoration: none; font-weight: bold;">hallo@studiomau.at</a>
+    </section>
+
+    <footer>
+        <div>&copy; 2026 Studio Mau</div>
+        <div>Impressum | Datenschutz</div>
+    </footer>
+
+</body>
+</html>
