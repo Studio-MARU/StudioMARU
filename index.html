@@ -3,56 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Mau | Creative Studio</title>
+    <title>Studio Maru | Creative Studio Innsbruck</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
+        /* --- GRUNDEINSTELLUNGEN --- */
         :root {
-            --bg-color: #ffffff;
+            /* DEIN HINTERGRUNDBILD WIRD HIER DEFINIERT */
+            --bg-image-url: url('hintergrund.jpg'); /* Name deiner Bilddatei */
+            --bg-color: #ffffff; /* Falls Bild nicht lädt */
             --text-color: #1a1a1a;
             --accent-color: #555;
-            --spacing: 40px;
+            --font-family: 'Inter', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: var(--font-family);
             background-color: var(--bg-color);
+            background-image: var(--bg-image-url);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax-Effekt */
             color: var(--text-color);
             line-height: 1.6;
             scroll-behavior: smooth;
         }
 
-        header {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 10%;
-        }
-
+        /* --- NAVIGATION (RECHTS OBEN) --- */
         nav {
             position: fixed;
             top: 20px;
             right: 40px;
             z-index: 100;
+            background: rgba(255,255,255,0.8);
+            padding: 10px 20px;
+            border-radius: 50px;
         }
 
         nav a {
             text-decoration: none;
             color: var(--text-color);
-            margin-left: 20px;
+            margin-left: 15px;
             font-weight: 400;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1px;
+        }
+
+        /* --- HERO HEADER --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10% 10% 5% 10%;
+        }
+
+        /* Flex-Container für H1 und Button-Gruppe */
+        .title-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Für mobile Ansicht */
+            margin-bottom: 30px;
         }
 
         h1 {
             font-size: clamp(3rem, 10vw, 6rem);
             font-weight: 700;
             line-height: 1;
-            margin-bottom: 20px;
+            margin-right: 20px;
+        }
+
+        /* BUTTONS NEBEN H1 (CTA-Buttons) */
+        .header-cta-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid var(--text-color);
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .cta-button.primary {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+        .cta-button.primary:hover {
+            background-color: var(--accent-color);
         }
 
         .subtitle {
@@ -61,10 +113,28 @@
             max-width: 600px;
         }
 
+        /* --- ALLGEMEINE SEKTIONEN --- */
         section {
-            padding: 100px 10%;
+            padding: 80px 10%;
+            background-color: rgba(255,255,255,0.9); /* Macht Text auf Hintergrund lesbar */
+            margin-bottom: 2px;
         }
 
+        /* --- VIDEO SEKTION --- */
+        #video-showcase {
+            background-color: #000;
+            padding: 0;
+            line-height: 0; /* Verhindert weiße Ränder */
+        }
+
+        #video-showcase video {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: cover;
+        }
+
+        /* --- WORK GRID --- */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -86,16 +156,30 @@
             transform: scale(0.98);
         }
 
+        /* --- FOOTER & DATEN --- */
         footer {
             padding: 50px 10%;
+            background-color: rgba(255,255,255,0.95);
             border-top: 1px solid #eee;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-contact strong, .footer-legal strong {
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         @media (max-width: 768px) {
-            nav { position: relative; right: auto; padding: 20px 10%; }
+            nav { position: relative; right: auto; top: auto; padding: 20px 10%; border-radius: 0; text-align: center; }
+            nav a { margin: 0 10px; }
+            .title-area { flex-direction: column; align-items: flex-start; }
+            .header-cta-group { margin-top: 20px; width: 100%; justify-content: flex-start; }
             header { height: auto; padding-top: 50px; }
         }
     </style>
@@ -103,15 +187,32 @@
 <body>
 
     <nav>
+        <a href="#video">Intro</a>
         <a href="#work">Work</a>
         <a href="#about">Studio</a>
         <a href="#contact">Contact</a>
     </nav>
 
     <header>
-        <h1>STUDIO MAU</h1>
-        <p class="subtitle">Wir gestalten digitale Erlebnisse und visuelle Identitäten. Puristisch, funktional und ästhetisch.</p>
+        <div class="title-area">
+            <h1>STUDIO MARU</h1>
+            <div class="header-cta-group">
+                <a href="#work" class="cta-button primary">Projekte</a>
+                <a href="mailto:hallo@studiomaru.at" class="cta-button">Anfrage</a>
+            </div>
+        </div>
+        <p class="subtitle">Wir gestalten digitale Erlebnisse, visuelle Identitäten und kreative Konzepte in Innsbruck.</p>
     </header>
+
+    <section id="video">
+        <h2>Intro Video</h2>
+        <div id="video-showcase">
+            <video autoplay loop muted playsinline>
+                <source src="showreel.mp4" type="video/mp4">
+                Ihr Browser unterstützt das Video-Tag nicht.
+            </video>
+        </div>
+    </section>
 
     <section id="work">
         <h2>Selected Work</h2>
@@ -126,19 +227,29 @@
     <section id="about">
         <h2>Über Uns</h2>
         <p style="max-width: 800px; font-size: 1.5rem; margin-top: 30px;">
-            Studio Mau ist ein interdisziplinäres Designstudio. Wir glauben an die Kraft der Einfachheit.
+            Studio Maru ist ein interdisziplinäres Designstudio aus Innsbruck. Wir verbinden Ästhetik mit Funktionalität.
         </p>
     </section>
 
     <section id="contact">
         <h2>Kontakt</h2>
-        <p>Projektanfragen an:</p>
-        <a href="mailto:hallo@studiomau.at" style="font-size: 2rem; color: black; text-decoration: none; font-weight: bold;">hallo@studiomau.at</a>
+        <p>Projektanfragen oder eine Tasse Kaffee?</p>
+        <a href="mailto:hallo@studiomaru.at" style="font-size: 2rem; color: black; text-decoration: none; font-weight: bold; word-break: break-all;">hallo@studiomaru.at</a>
     </section>
 
     <footer>
-        <div>&copy; 2026 Studio Mau</div>
-        <div>Impressum | Datenschutz</div>
+        <div class="footer-contact">
+            <strong>Kontakt</strong>
+            Studio Maru OG<br>
+            Dr. Stumpf-Straße 121<br>
+            6020 Innsbruck, Österreich
+        </div>
+        <div class="footer-legal">
+            <strong>Rechtliches</strong>
+            © 2026 Studio Maru<br>
+            FN 675244g | LG Innsbruck<br>
+            <a href="#" style="color:inherit">Impressum</a> | <a href="#" style="color:inherit">Datenschutz</a>
+        </div>
     </footer>
 
 </body>
